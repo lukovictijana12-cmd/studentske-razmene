@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Novi program razmene - Studentske razmene{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Dodavanje novog programa razmene</h2>
+    <form method="post">
+        <div class="form-grid">
+            <div>
+                <label for="id_konkursa">Konkurs</label>
+                <select id="id_konkursa" name="id_konkursa" required>
+                    <option value="">-- Izaberite konkurs --</option>
+                    {% for k in konkursi %}
+                        <option value="{{ k.id_konkursa }}">{{ k.naziv_konkursa }} ({{ k.skolska_godina }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="naziv_univerziteta">Naziv univerziteta / fakulteta</label>
+                <input type="text" id="naziv_univerziteta" name="naziv_univerziteta"
+                       placeholder="npr. University of Amsterdam" required>
+            </div>
+
+            <div>
+                <label for="grad">Grad</label>
+                <input type="text" id="grad" name="grad" placeholder="npr. Amsterdam" required>
+            </div>
+
+            <div>
+                <label for="drzava">Država</label>
+                <input type="text" id="drzava" name="drzava" placeholder="npr. Holandija" required>
+            </div>
+
+            <div>
+                <label for="naziv_programa">Naziv studijskog programa</label>
+                <input type="text" id="naziv_programa" name="naziv_programa"
+                       placeholder="npr. Business Analytics" required>
+            </div>
+
+            <div>
+                <label for="broj_slobodnih_mesta">Broj slobodnih mesta (1–50)</label>
+                <input type="number" id="broj_slobodnih_mesta" name="broj_slobodnih_mesta"
+                       min="1" max="50" value="2" required>
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+                <label for="uslovi_za_prijavu">Uslovi za prijavu</label>
+                <input type="text" id="uslovi_za_prijavu" name="uslovi_za_prijavu"
+                       placeholder="npr. Prosek najmanje 8.0, položen engleski B2">
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 18px;">
+            <button type="submit" class="btn">Sačuvaj program</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Nazad na pregled</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

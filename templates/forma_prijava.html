@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if prijava %}Izmena prijave #{{ prijava.id_prijave }}{% else %}Nova prijava{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>
+        {% if prijava %}
+            Izmena prijave #{{ prijava.id_prijave }} — {{ prijava.student.ime }} {{ prijava.student.prezime }}
+        {% else %}
+            Nova prijava za studentsku razmenu
+        {% endif %}
+    </h2>
+
+    <form method="post">
+        <div class="form-grid">
+            <div>
+                <label for="id_studenta">Student</label>
+                <select id="id_studenta" name="id_studenta" {% if prijava %}disabled{% endif %} required>
+                    <option value="">-- Izaberite studenta --</option>
+                    {% for s in studenti %}
+                        <option value="{{ s.id_studenta }}"
+                            {% if prijava and prijava.id_studenta == s.id_studenta %}selected{% endif %}>
+                            {{ s.ime }} {{ s.prezime }} ({{ s.broj_indeksa }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="id_konkursa">Konkurs</label>
+                <select id="id_konkursa" name="id_konkursa" {% if prijava %}disabled{% endif %} required>
+                    <option value="">-- Izaberite konkurs --</option>
+                    {% for k in konkursi %}
+                        <option value="{{ k.id_konkursa }}"
+                            {% if prijava and prijava.id_konkursa == k.id_konkursa %}selected{% endif %}>
+                            {{ k.naziv_konkursa }} ({{ k.skolska_godina }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="id_programa">Fakultet i program razmene</label>
+                <select id="id_programa" name="id_programa" required>
+                    <option value="">-- Izaberite program --</option>
+                    {% for pr in programi %}
+                        <option value="{{ pr.id_programa }}"
+                            {% if prijava and prijava.id_programa == pr.id_programa %}selected{% endif %}>
+                            {{ pr.naziv_univerziteta }} ({{ pr.grad }}) — {{ pr.naziv_programa }} [mesta: {{ pr.broj_slobodnih_mesta }}]
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="broj_bodova">Broj bodova (0–100)</label>
+                <input type="number" id="broj_bodova" name="broj_bodova" min="0" max="100"
+                       value="{{ prijava.broj_bodova if prijava else 0 }}" required>
+            </div>
+
+            <div>
+                <label for="status_dokumentacije">Status dokumentacije</label>
+                <select id="status_dokumentacije" name="status_dokumentacije" required>
+                    {% for sd in statusi_dok %}
+                        <option value="{{ sd }}"
+                            {% if prijava and prijava.status_dokumentacije == sd %}selected
+                            {% elif not prijava and sd == "Na proveri" %}selected{% endif %}>
+                            {{ sd }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {% if prijava %}
+            <div>
+                <label for="status_prijave">Status prijave</label>
+                <select id="status_prijave" name="status_prijave" required>
+                    {% for s in statusi %}
+                        <option value="{{ s }}" {% if prijava.status_prijave == s %}selected{% endif %}>
+                            {{ s }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            <div style="grid-column: 1 / -1;">
+                <label for="napomena">Napomena</label>
+                <input type="text" id="napomena" name="napomena"
+                       value="{{ prijava.napomena if prijava and prijava.napomena else '' }}"
+                       placeholder="npr. potvrda jezika, motivaciono pismo, napomena komisije">
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 18px;">
+            <button type="submit" class="btn">
+                {% if prijava %}Sačuvaj izmene{% else %}Sačuvaj prijavu{% endif %}
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Nazad na listu</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Pregled prijava - Studentske razmene{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="stat-label">Ukupno prijava</div>
+        <div class="stat-value">{{ ukupno_prijava }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Nominovani studenti</div>
+        <div class="stat-value">{{ broj_nominovanih }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Slobodna mesta ukupno</div>
+        <div class="stat-value">{{ ukupno_mesta }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Pretraga i filtriranje prijava</h2>
+    <form method="get" action="{{ url_for('index') }}" class="form-grid">
+        <div>
+            <label for="q">Pretraga (student, indeks, grad, univerzitet)</label>
+            <input type="text" id="q" name="q" value="{{ q }}" placeholder="npr. Ana, Porto, Ljubljana, 2022/0312">
+        </div>
+        <div>
+            <label for="status">Status prijave</label>
+            <select id="status" name="status">
+                <option value="">Svi statusi</option>
+                {% for s in statusi %}
+                    <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="konkurs_id">Konkurs</label>
+            <select id="konkurs_id" name="konkurs_id">
+                <option value="">Svi konkursi</option>
+                {% for k in konkursi %}
+                    <option value="{{ k.id_konkursa }}" {% if konkurs_id == k.id_konkursa|string %}selected{% endif %}>
+                        {{ k.naziv_konkursa }} ({{ k.skolska_godina }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn">Primeni</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Resetuj</a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h2>Prijave studenata ({{ prijave|length }})</h2>
+        <div class="actions">
+            <a href="{{ url_for('pregled_programa') }}" class="btn btn-secondary">Fakulteti i programi</a>
+            <a href="{{ url_for('nova_prijava') }}" class="btn">+ Podnesi novu prijavu</a>
+        </div>
+    </div>
+
+    {% if prijave %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Konkurs</th>
+                        <th>Fakultet i program</th>
+                        <th>Bodovi</th>
+                        <th>Dokumentacija</th>
+                        <th>Status</th>
+                        <th>Akcije</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in prijave %}
+                    <tr>
+                        <td><strong>#{{ p.id_prijave }}</strong></td>
+                        <td>
+                            <strong>{{ p.student.ime }} {{ p.student.prezime }}</strong>
+                            <span class="muted-sub">{{ p.student.broj_indeksa }} • {{ p.student.smer }} ({{ p.student.godina_studija }}. god.)</span>
+                        </td>
+                        <td>{{ p.konkurs.naziv_konkursa }}</td>
+                        <td>
+                            <strong>{{ p.program.naziv_univerziteta }}</strong>
+                            <span class="muted-sub">{{ p.program.grad }}, {{ p.program.drzava }} — {{ p.program.naziv_programa }}</span>
+                            {% if p.napomena %}
+                                <span class="muted-sub">Napomena: {{ p.napomena }}</span>
+                            {% endif %}
+                        </td>
+                        <td><strong>{{ p.broj_bodova }}</strong></td>
+                        <td><span class="badge {{ p.status_dokumentacije }}">{{ p.status_dokumentacije }}</span></td>
+                        <td><span class="badge {{ p.status_prijave }}">{{ p.status_prijave }}</span></td>
+                        <td class="actions">
+                            <a href="{{ url_for('izmeni_prijavu', id_prijave=p.id_prijave) }}" class="btn">Izmeni</a>
+                            <form method="post" action="{{ url_for('obrisi_prijavu', id_prijave=p.id_prijave) }}">
+                                <button type="submit" class="btn btn-danger">Obriši</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Nema prijava koje odgovaraju izabranim kriterijumima.</p>
+    {% endif %}
+</div>
+{% endblock %}

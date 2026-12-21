@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Fakulteti i programi - Studentske razmene{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+            <h2>Partnerski fakulteti i programi razmene ({{ programi|length }})</h2>
+            <span class="muted-sub">Ukupno slobodnih mesta na svim programima: <strong>{{ ukupno_mesta }}</strong></span>
+        </div>
+        <div class="actions">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Nazad na prijave</a>
+            <a href="{{ url_for('novi_program') }}" class="btn">+ Dodaj program</a>
+        </div>
+    </div>
+
+    <div class="program-grid">
+        {% for pr in programi %}
+        <div class="program-card">
+            <div>
+                <div class="program-top">
+                    <span class="program-loc">{{ pr.grad }}, {{ pr.drzava }}</span>
+                    <span class="spots-pill {% if pr.broj_slobodnih_mesta == 0 %}zero{% endif %}">
+                        Slobodna mesta: {{ pr.broj_slobodnih_mesta }}
+                    </span>
+                </div>
+                <div class="program-title">{{ pr.naziv_univerziteta }}</div>
+                <div class="program-sub">{{ pr.naziv_programa }}</div>
+            </div>
+
+            <div class="program-uslovi">
+                <strong>Uslovi:</strong> {{ pr.uslovi_za_prijavu or "Nema posebnih napomena" }}
+            </div>
+
+            <div class="program-footer">
+                <span>{{ pr.konkurs.naziv_konkursa }} ({{ pr.konkurs.skolska_godina }})</span>
+                <span>Prijava: {{ pr.prijave|length }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

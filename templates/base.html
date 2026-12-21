@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Studentske razmene{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #eceae2;
+            --card: #f8f7f2;
+            --card-soft: #e6e3d8;
+            --surface-elevated: #ffffff;
+            --text: #18181b;
+            --muted: #57534e;
+            --accent: #4338ca;
+            --accent-2: #0f766e;
+            --accent-warm: #b45309;
+            --border: #d6d1c4;
+            --shadow: 0 10px 26px rgba(24, 24, 27, 0.07);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        header {
+            background: linear-gradient(120deg, #1e1b4b 0%, #312e81 48%, #134e4a 100%);
+            color: #ffffff;
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 6px 20px rgba(30, 27, 75, 0.22);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5eead4, #fcd34d);
+            box-shadow: 0 0 12px rgba(94, 234, 212, 0.85);
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.18s ease;
+        }
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.24);
+            transform: translateY(-1px);
+        }
+        main {
+            max-width: 1200px;
+            margin: 28px auto 44px;
+            padding: 0 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .stat-box {
+            background: linear-gradient(160deg, #faf9f5 0%, #efede4 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+        .stat-box:nth-child(2)::after {
+            background: linear-gradient(90deg, var(--accent-2), #10b981);
+        }
+        .stat-box:nth-child(3)::after {
+            background: linear-gradient(90deg, var(--accent-warm), #f59e0b);
+        }
+        .stat-label {
+            font-size: 11.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700;
+            letter-spacing: 0.7px;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e1b4b;
+            margin-top: 6px;
+            letter-spacing: -0.5px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow);
+        }
+        h2, h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            color: #1e1b4b;
+        }
+        .flash {
+            padding: 13px 18px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .flash.success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+        .flash.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-elevated);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e7e5dc;
+            text-align: left;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+        th {
+            background-color: var(--card-soft);
+            color: #292524;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover td {
+            background-color: #f5f3ec;
+        }
+        .muted-sub {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            background-color: #1e1b4b;
+            color: #ffffff;
+            transition: all 0.15s ease;
+        }
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background-color: #d6d3c9;
+            color: #1c1917;
+        }
+        .btn-secondary:hover {
+            background-color: #c4bfb0;
+            color: #18181b;
+        }
+        .btn-danger {
+            background-color: #ffe4e6;
+            color: #be123c;
+            border: 1px solid #fda4af;
+        }
+        .btn-danger:hover {
+            background-color: #e11d48;
+            color: #ffffff;
+            border-color: #e11d48;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background-color: #e7e5e4;
+            color: #292524;
+        }
+        .badge.Nominovana {
+            background-color: #ddd6fe;
+            color: #4c1d95;
+        }
+        .badge.Odobrena {
+            background-color: #ccfbf1;
+            color: #115e59;
+        }
+        .badge.Odbijena {
+            background-color: #fecdd3;
+            color: #9f1239;
+        }
+        .badge.Verifikovano {
+            background-color: #bbf7d0;
+            color: #166534;
+        }
+        .badge.Na\ proveri {
+            background-color: #fde68a;
+            color: #92400e;
+        }
+        .badge.Nije\ predato {
+            background-color: #e7e5e4;
+            color: #44403c;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #292524;
+        }
+        input, select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #c9c3b3;
+            border-radius: 10px;
+            font-size: 14px;
+            background-color: #f3f1ea;
+            color: var(--text);
+        }
+        input:focus, select:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.16);
+        }
+        .actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .actions form {
+            margin: 0;
+        }
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .program-card {
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent-2);
+            border-radius: 14px;
+            padding: 18px;
+            background: linear-gradient(155deg, #f3f1ea 0%, #e7e3d6 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .program-card:nth-child(even) {
+            border-left-color: var(--accent);
+        }
+        .program-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(24, 24, 27, 0.09);
+        }
+        .program-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .program-loc {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--accent-2);
+        }
+        .spots-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: #fde68a;
+            color: #78350f;
+        }
+        .spots-pill.zero {
+            background-color: #fecdd3;
+            color: #9f1239;
+        }
+        .program-title {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #18181b;
+            margin: 6px 0 3px;
+        }
+        .program-sub {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #44403c;
+        }
+        .program-uslovi {
+            font-size: 13px;
+            color: #292524;
+            background: rgba(255, 255, 255, 0.58);
+            border: 1px solid #d6d1c4;
+            border-radius: 10px;
+            padding: 9px 12px;
+        }
+        .program-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--muted);
+            padding-top: 8px;
+            border-top: 1px dashed #c9c3b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <span class="brand-dot"></span>
+            <span>Upravljanje studentskim razmenama</span>
+        </div>
+        <nav class="nav-links">
+            <a href="{{ url_for('index') }}">Pregled prijava</a>
+            <a href="{{ url_for('pregled_programa') }}">Fakulteti i programi</a>
+            <a href="{{ url_for('nova_prijava') }}">+ Nova prijava</a>
+            <a href="{{ url_for('novi_program') }}">+ Novi program</a>
+        </nav>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
