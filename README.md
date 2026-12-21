@@ -2,7 +2,7 @@
 
 Web aplikacija za upravljanje konkursima, partnerskim programima razmene i prijavama studenata.
 
-- **Autor:** Tijana (samostalan rad)
+- **Autor:** Tijana Lukovic (samostalan rad)
 - **Predmet:** Razvoj softvera (2026/2027)
 - **Repozitorijum:** `https://github.com/lukovictijana12-cmd/studentske-razmene` (grana `main`)
 
