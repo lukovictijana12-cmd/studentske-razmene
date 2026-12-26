@@ -3,7 +3,7 @@ from flask import Flask, flash, redirect, render_template, request, url_for
 from models import Konkurs, Prijava, ProgramRazmene, Student, db
 
 app = Flask(__name__)
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///razmene.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://root:@127.0.0.1/razmena?charset=utf8mb4"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SECRET_KEY"] = "razvoj-softvera-2026-tajni-kljuc"
 
