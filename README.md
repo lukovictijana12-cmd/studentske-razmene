@@ -1,6 +1,6 @@
 # Upravljanje studentskim razmenama
 
-Web aplikacija za upravljanje konkursima, partnerskim programima razmene i prijavama studenata.
+Web aplikacija za upravljanje konkursima, partnerskim programima razmene i prijavama studenata, uz zajedničku MySQL bazu i dodatni PHP prikaz.
 
 - **Autor:** Tijana Lukovic (samostalan rad)
 - **Predmet:** Razvoj softvera (2026/2027)
@@ -14,14 +14,16 @@ U skladu sa izabranim obimom, implementiran je zaokružen osnovni tok:
 - pregled prijava i partnerskih programa,
 - dodavanje novog programa i nove prijave,
 - izmena postojeće prijave,
-- brisanje prijave.
+- brisanje prijave,
+- dodatni PHP prikaz podataka nad istom bazom (`db.php`, `index.php`).
 
-Naprednije funkcionalnosti koje nisu neophodne za osnovni tok (npr. korisnička autentifikacija, slanje email obaveštenja i javni deployment) izostavljene su iz ovog obima. Baza je lokalna (`SQLite`) i zasnovana na ključnim entitetima iz ER modela potrebnim za upravljanje programima i prijavama.
+Naprednije funkcionalnosti koje nisu neophodne za osnovni tok (npr. korisnička autentifikacija, slanje email obaveštenja i javni deployment) izostavljene su iz ovog obima. Baza je lokalna (`MySQL` — `razmena`, definisana u `schema.sql`) i zasnovana na ključnim entitetima iz ER modela (`studenti`, `konkursi`, `programi_razmene`, `prijave`).
 
 ## Tehnologije
 
 - **Backend:** Python, Flask
-- **Baza i ORM:** SQLite, SQLAlchemy
+- **Baza i ORM:** MySQL (`razmena`), PyMySQL, SQLAlchemy
+- **Dodatni prikaz:** PHP (XAMPP / Apache)
 - **Frontend:** HTML, Jinja2, CSS
 
 ## Rute i funkcionalnosti (CRUD)
@@ -35,25 +37,28 @@ Naprednije funkcionalnosti koje nisu neophodne za osnovni tok (npr. korisnička 
 
 ## Pokretanje
 
-1. Napravi i aktiviraj virtuelno okruženje:
+1. Pokreni **Apache** i **MySQL** u XAMPP-u i proveri da postoji baza `razmena` (po potrebi uvezi `schema.sql` u phpMyAdmin-u).
+2. Napravi i aktiviraj virtuelno okruženje:
    `python -m venv venv` i `venv\Scripts\activate`
-2. Instaliraj pakete:
+3. Instaliraj pakete:
    `pip install -r requirements.txt`
-3. Napravi bazu i ubaci probne podatke:
+4. Napravi tabele i ubaci probne podatke u MySQL bazu `razmena`:
    `python seed.py`
-4. Pokreni aplikaciju:
+5. Pokreni Flask aplikaciju:
    `python app.py`, zatim otvori `http://127.0.0.1:5000` u browseru.
+6. Za PHP prikaz (ako je folder kopiran/povezan u `htdocs`):
+   otvori `http://localhost/studentske-razmene/index.php`.
 
 ## Provere i granični slučajevi
 
-- **GS01 (Uspešan tok):** Unos validne prijave na `/prijave/nova` — prijava se čuva u bazi, prikazuje na `/` i ostaje sačuvana nakon restarta servera (`PASS`).
+- **GS01 (Uspešan tok):** Unos validne prijave na `/prijave/nova` — prijava se čuva u MySQL bazi (`razmena`), prikazuje na `/` i u PHP prikazu, i ostaje sačuvana nakon restarta servera (`PASS`).
 - **GS02 (Neispravan unos):** Slanje forme sa praznim obaveznim poljem ili neispravnim formatom — unos je odbijen uz poruku i bez novog zapisa u bazi (`PASS`).
 - **GS03 (Poslovno pravilo):** Pokušaj prijave ili izmene koja krši ograničenje — radnja je odbijena, a stanje baze ostaje nepromenjeno (`PASS`).
 - **GS04 (Brisanje / povezani podaci):** Brisanje prijave putem `POST /prijave/<id>/obrisi` — poštuje se pravilo nad povezanim podacima i prikazuje ažurirano stanje (`PASS`).
 
 ## Ograničenja
 
-- Aplikacija koristi lokalnu SQLite bazu namenjenu za demonstraciju i testiranje.
+- Aplikacija koristi lokalnu MySQL bazu (`razmena`) namenjenu za demonstraciju i testiranje.
 - Korisnički nalozi i prijava na sistem (autentifikacija) nisu uključeni u ovaj obim.
 
 ## AI statement
